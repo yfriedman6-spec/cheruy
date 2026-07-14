@@ -1,0 +1,729 @@
+:אתר מסעדת טוסט נקניק וכבד אווז - ירמיהו 6:index.html
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ירמיהו 6 | טוסט נקניק שף וכבד אווז תל אביב</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fbf8eb',
+                            100: '#f4ebb9',
+                            200: '#edd172',
+                            350: '#dfb23a',
+                            400: '#d4af37', // Metallic Gold
+                            500: '#c59b27',
+                            600: '#a37a1a',
+                            700: '#805d15',
+                            800: '#5e4310',
+                            900: '#3d2b0b',
+                        },
+                        dark: {
+                            950: '#09090b',
+                            900: '#121214',
+                            800: '#1a1a1e',
+                            700: '#26262b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Heebo & Assistant -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Assistant', 'Heebo', sans-serif;
+        }
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(9, 9, 11, 0.85), rgba(9, 9, 11, 0.98)), url('https://images.unsplash.com/photo-1549611016-3a70d82b5040?q=80&w=1200&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .glass-panel {
+            background: rgba(26, 26, 30, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="bg-dark-950 text-stone-200 min-h-screen flex flex-col justify-between selection:bg-gold-400 selection:text-black">
+
+    <!-- Notification Banner -->
+    <div class="bg-gradient-to-r from-gold-600 to-gold-400 text-black py-2 px-4 text-center text-xs sm:text-sm font-bold tracking-wide">
+        ✨ מבצע לעובדי הסביבה: הזינו את קוד הקופון <span class="underline">VIP10</span> וקבלו 10% הנחה בהזמנה!
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="bg-dark-950/90 backdrop-blur-md sticky top-0 z-40 border-b border-gold-900/40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo / Brand -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="bg-gradient-to-br from-gold-400 to-gold-600 text-black p-2 rounded-xl font-black text-xl shadow-lg shadow-gold-500/20">
+                    י6
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight text-white leading-tight">ירמיהו 6</h1>
+                    <p class="text-[10px] text-gold-400 font-bold uppercase tracking-widest">טוסט נקניק & כבד אווז</p>
+                </div>
+            </a>
+
+            <!-- Navigation Links - Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-stone-300">
+                <a href="#about" class="hover:text-gold-400 transition-colors">הסיפור שלנו</a>
+                <a href="#menu" class="hover:text-gold-400 transition-colors">התפריט</a>
+                <a href="#order-online" class="hover:text-gold-400 transition-colors flex items-center gap-1">
+                    הזמנה מהירה 
+                    <span class="bg-red-500 text-white text-[9px] px-1.5 py-0.5 rounded-full animate-pulse">LIVE</span>
+                </a>
+                <a href="#birthday" class="hover:text-gold-400 transition-colors">ימי הולדת ואירועים</a>
+                <a href="#admin-trigger" onclick="toggleAdminPanel()" class="text-stone-500 hover:text-stone-300 transition-colors text-xs">מערכת ניהול</a>
+            </nav>
+
+            <!-- CTA / Contact -->
+            <div class="flex items-center gap-3">
+                <!-- Shopping Cart Icon Indicator -->
+                <button onclick="toggleCartDrawer()" class="relative p-2.5 bg-dark-800 hover:bg-dark-700 text-gold-400 hover:text-gold-300 rounded-xl transition-all border border-stone-800">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span id="cart-count-badge" class="absolute -top-1 -right-1 bg-red-500 text-white font-extrabold text-[10px] h-5 w-5 rounded-full flex items-center justify-center border-2 border-dark-950 hidden">0</span>
+                </button>
+                <a href="#order-online" class="hidden sm:inline-block bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-black font-extrabold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg shadow-gold-500/15">
+                    להזמנה כעת
+                </a>
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-stone-400 hover:text-white">
+                    <svg id="mobile-menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-900 border-b border-stone-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-stone-300 hover:text-gold-400 font-semibold">הסיפור שלנו</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block py-2 text-stone-300 hover:text-gold-400 font-semibold">התפריט</a>
+            <a href="#order-online" onclick="toggleMobileMenu()" class="block py-2 text-stone-300 hover:text-gold-400 font-semibold">הזמנה מהירה</a>
+            <a href="#birthday" onclick="toggleMobileMenu()" class="block py-2 text-stone-300 hover:text-gold-400 font-semibold">ימי הולדת ואירועים</a>
+            <a href="#admin-trigger" onclick="toggleMobileMenu(); toggleAdminPanel()" class="block py-2 text-stone-500 hover:text-stone-300 text-sm">מערכת ניהול הזמנות</a>
+            <a href="#order-online" onclick="toggleMobileMenu()" class="block w-full bg-gold-400 text-black text-center font-bold py-3 rounded-xl mt-4">הזמינו עכשיו</a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="hero-bg py-24 md:py-36 px-4 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-transparent to-transparent"></div>
+            <div class="max-w-5xl mx-auto text-center relative z-10">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-400/30 text-gold-400 text-xs sm:text-sm font-bold tracking-widest uppercase mb-6">
+                    🏆 המומחים לכבד אווז ונקניקי פרימיום
+                </span>
+                <h2 class="text-4xl sm:text-6xl md:text-8xl font-black text-white leading-tight tracking-tight mb-6">
+                    טוסט נקניק מושחת<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-gold-600">במומחיות כבד אווז</span>
+                </h2>
+                <p class="text-stone-400 text-base sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+                    כאן בירמיהו 6, תל אביב, אנחנו לא עושים פשרות. נקניקים מובחרים, רטבים סודיים ברוקחות ביתית, ומדליוני כבד אווז נימוחים שנמסים ישר לתוך הטוסט הלוהט שלכם.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <a href="#order-online" class="w-full sm:w-auto bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-black font-extrabold text-lg px-8 py-4 rounded-2xl transition-all shadow-xl shadow-gold-500/10 flex items-center justify-center gap-2">
+                        <span>תפריט הזמנות אינטראקטיבי</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                    <a href="#birthday" class="w-full sm:w-auto bg-dark-800 hover:bg-dark-700 text-stone-200 hover:text-white font-bold text-lg px-8 py-4 rounded-2xl transition-all border border-stone-850 flex items-center justify-center gap-2">
+                        🎉 סגירת ימי הולדת
+                    </a>
+                </div>
+
+                <!-- Features Badges -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mt-16 pt-8 border-t border-stone-900 text-right">
+                    <div class="flex items-start gap-3">
+                        <div class="text-gold-400 bg-gold-400/5 p-2 rounded-xl border border-gold-400/10">📍</div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm sm:text-base">כתובתנו</h4>
+                            <p class="text-stone-500 text-xs mt-0.5">ירמיהו 6, תל אביב</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="text-gold-400 bg-gold-400/5 p-2 rounded-xl border border-gold-400/10">⏰</div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm sm:text-base">פתוח עד מאוחר</h4>
+                            <p class="text-stone-500 text-xs mt-0.5">בכל יום עד 02:00 בלילה</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="text-gold-400 bg-gold-400/5 p-2 rounded-xl border border-gold-400/10">🛵</div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm sm:text-base">משלוחים מהירים</h4>
+                            <p class="text-stone-500 text-xs mt-0.5">בכל רחבי תל אביב</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="text-gold-400 bg-gold-400/5 p-2 rounded-xl border border-gold-400/10">🥩</div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm sm:text-base">חומרי גלם טריים</h4>
+                            <p class="text-stone-500 text-xs mt-0.5">כבד אווז ונקניקים מיושנים</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section with Food Visual Mock -->
+        <section id="about" class="py-20 px-4 max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="inline-block bg-gold-400/10 text-gold-400 px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-widest">
+                        הסיפור של ירמיהו 6
+                    </div>
+                    <h3 class="text-3xl md:text-5xl font-black text-white leading-tight">
+                        כשהרחוב פוגש את <span class="text-gold-400">הגורמה הצרפתי</span>
+                    </h3>
+                    <p class="text-stone-400 leading-relaxed">
+                        הכל התחיל מרצון לקחת את מנת הרחוב הישראלית הכי אהובה – טוסט נקניק – ולתת לה שדרוג שטרם נראה כמותו בארץ. בירמיהו 6 הבנו שנקניק מעולה צריך שותף מושלם, והשילוב של כבד אווז איכותי ונימוח יוצר פיצוץ של טעמים וניגודיות קראנצ'ית מושלמת בכל ביס.
+                    </p>
+                    <p class="text-stone-400 leading-relaxed">
+                        הרטבים שלנו נרקחים מדי יום במקום: מיונז כמהין שחור, שום קונפי מקורמל, חרדל דיז'ון דבש ואיולי פלפלים חריפים. הכל נסגר בתוך לחם מחמצת שנאפה במיוחד עבורנו ומקבל את הפריכות המושלמת בלחץ הטוסטר.
+                    </p>
+                    <div class="p-4 bg-dark-900 border-r-4 border-gold-500 rounded-l-xl">
+                        <p class="italic text-stone-300 font-medium">"ביס אחד מהטוסט כבד אווז שלנו, ואתם מבינים למה אנשים מגיעים אלינו מכל קצוות הארץ."</p>
+                        <p class="text-xs text-gold-400 font-bold mt-2">- שף המסעדה</p>
+                    </div>
+                </div>
+
+                <!-- Food Visual Card -->
+                <div class="relative group">
+                    <div class="absolute -inset-1.5 bg-gradient-to-r from-gold-500 to-amber-600 rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-1000"></div>
+                    <div class="relative bg-dark-900 p-3 rounded-2xl border border-stone-800">
+                        <div class="aspect-video w-full rounded-xl overflow-hidden relative mb-6">
+                            <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?q=80&w=800&auto=format&fit=crop" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 to-transparent flex items-end p-6">
+                                <div>
+                                    <span class="text-xs bg-red-600 text-white font-extrabold px-2.5 py-1 rounded-full uppercase">חדש בתפריט</span>
+                                    <h4 class="text-xl font-bold text-white mt-2">טוסט סופרים כבד אווז</h4>
+                                    <p class="text-xs text-stone-400 mt-1">נתחי כבד אווז צרובים, שוק אווז מפורק וריבת בצל קברנה</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="bg-dark-950 p-3 rounded-xl border border-stone-800/60">
+                                <span class="block text-2xl font-black text-gold-400">100%</span>
+                                <span class="text-[10px] text-stone-500 font-semibold">נקניקי פרימיום</span>
+                            </div>
+                            <div class="bg-dark-950 p-3 rounded-xl border border-stone-800/60">
+                                <span class="block text-2xl font-black text-gold-400">חם</span>
+                                <span class="text-[10px] text-stone-500 font-semibold">מהטוסטר לקופה</span>
+                            </div>
+                            <div class="bg-dark-950 p-3 rounded-xl border border-stone-800/60">
+                                <span class="block text-2xl font-black text-gold-400">איכות</span>
+                                <span class="text-[10px] text-stone-500 font-semibold">ללא פשרות</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Ordering & Menu Section -->
+        <section id="order-online" class="py-20 bg-dark-900 border-y border-stone-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-gold-400 font-bold text-sm tracking-widest uppercase">הזמינו אונליין וקחו מהסניף או במשלוח</span>
+                    <h2 class="text-3xl sm:text-5xl font-black text-white mt-3">תפריט ההזמנות האינטראקטיבי</h2>
+                    <p class="text-stone-400 text-sm sm:text-base mt-4">בחרו את המנות שלכם, הוסיפו תוספות ורטבים, החילו קוד קופון ושלחו את ההזמנה ישירות אלינו!</p>
+                </div>
+
+                <!-- Menu Tabs/Filter -->
+                <div class="flex justify-center gap-3 mb-10 overflow-x-auto pb-2 no-scrollbar">
+                    <button onclick="filterMenu('all')" id="tab-all" class="menu-tab-btn active bg-gold-400 text-black font-bold px-6 py-2.5 rounded-xl text-sm transition-all whitespace-nowrap">הכל</button>
+                    <button onclick="filterMenu('foie-gras')" id="tab-foie-gras" class="menu-tab-btn bg-dark-800 text-stone-300 hover:text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all border border-stone-850 whitespace-nowrap">מנות כבד אווז פרימיום 👑</button>
+                    <button onclick="filterMenu('classic')" id="tab-classic" class="menu-tab-btn bg-dark-800 text-stone-300 hover:text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all border border-stone-850 whitespace-nowrap">טוסטים קלאסיים 🥪</button>
+                    <button onclick="filterMenu('sides')" id="tab-sides" class="menu-tab-btn bg-dark-800 text-stone-300 hover:text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all border border-stone-850 whitespace-nowrap">תוספות ונשנושים 🍟</button>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8 items-start">
+                    <!-- Menu Grid (2/3 width on large screens) -->
+                    <div id="menu-items-grid" class="lg:col-span-2 grid md:grid-cols-2 gap-6">
+                        <!-- Dynamic items will be injected here via JS -->
+                    </div>
+
+                    <!-- Cart & Checkout Panel (1/3 width) -->
+                    <div class="bg-dark-950 p-6 rounded-2xl border border-stone-800 sticky top-24 shadow-xl">
+                        <div class="flex justify-between items-center pb-4 border-b border-stone-800">
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                <span>ההזמנה שלך</span>
+                                <span id="cart-count" class="bg-gold-500/10 text-gold-400 text-xs px-2.5 py-0.5 rounded-full font-bold">0 מנות</span>
+                            </h3>
+                            <button onclick="clearCart()" class="text-xs text-stone-500 hover:text-red-400 transition-colors">רוקן עגלה</button>
+                        </div>
+
+                        <!-- Empty Cart State -->
+                        <div id="empty-cart-state" class="py-12 text-center">
+                            <div class="text-stone-600 text-4xl mb-3">🛒</div>
+                            <p class="text-stone-400 font-medium">העגלה שלך ריקה</p>
+                            <p class="text-stone-500 text-xs mt-1">לחצו על "הוסף לעגלה" במנות שאתם אוהבים</p>
+                        </div>
+
+                        <!-- Cart Items List -->
+                        <div id="cart-items-container" class="space-y-4 my-4 max-h-60 overflow-y-auto no-scrollbar hidden">
+                            <!-- Items will be dynamically listed here -->
+                        </div>
+
+                        <!-- Coupon Input Field -->
+                        <div class="pt-4 border-t border-stone-800 space-y-2">
+                            <label class="block text-xs text-stone-400 font-bold">יש קוד קופון לעובדי הסביבה?</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="cart-coupon-input" placeholder="הזינו קוד קופון (למשל VIP10)" class="w-full bg-dark-900 border border-stone-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-500 uppercase placeholder-stone-600">
+                                <button onclick="applyCartCoupon()" class="bg-dark-800 hover:bg-dark-750 text-gold-400 hover:text-gold-300 font-bold px-4 py-2 rounded-xl text-xs border border-stone-700 whitespace-nowrap transition-colors">
+                                    החל קופון
+                                </button>
+                            </div>
+                            <p id="cart-coupon-status" class="text-xs font-semibold hidden"></p>
+                        </div>
+
+                        <!-- Price summary -->
+                        <div class="pt-4 border-t border-stone-800 space-y-2.5 text-sm">
+                            <div class="flex justify-between text-stone-400">
+                                <span>סך הכל מנות:</span>
+                                <span id="summary-subtotal">₪ 0</span>
+                            </div>
+                            <div id="summary-discount-row" class="flex justify-between text-emerald-400 hidden">
+                                <span>הנחת קופון:</span>
+                                <span id="summary-discount">-₪ 0</span>
+                            </div>
+                            <div class="flex justify-between text-white font-extrabold text-lg pt-2 border-t border-stone-900">
+                                <span>לתשלום:</span>
+                                <span id="summary-total" class="text-gold-400">₪ 0</span>
+                            </div>
+                        </div>
+
+                        <!-- Checkout Button / Simulator triggers -->
+                        <button onclick="openCheckoutModal()" id="checkout-btn" disabled class="w-full mt-6 bg-gradient-to-r from-stone-800 to-stone-700 text-stone-500 cursor-not-allowed font-extrabold py-3.5 rounded-xl text-center transition-all">
+                            בחרו לפחות מנה אחת להזמנה
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Birthday & Events System -->
+        <section id="birthday" class="py-20 px-4 relative overflow-hidden">
+            <div class="absolute -top-40 -left-40 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl"></div>
+            <div class="max-w-4xl mx-auto relative z-10">
+                <div class="text-center mb-12">
+                    <span class="text-gold-400 font-bold text-sm tracking-widest uppercase">חוגגים ביחד בירמיהו 6</span>
+                    <h2 class="text-3xl sm:text-5xl font-black text-white mt-2">סגירת אירועים וימי הולדת</h2>
+                    <p class="text-stone-400 max-w-xl mx-auto mt-4">מחפשים אירוע מושחת ויוצא דופן? סגרו אצלנו שולחן מטורף ליום הולדת או אירוע פרטי עם פינוקים מותאמים אישית והנחה מיוחדת לחוגגים.</p>
+                </div>
+
+                <div class="grid md:grid-cols-5 gap-8 items-start">
+                    <!-- Why celebrate with us info -->
+                    <div class="md:col-span-2 space-y-4 text-right">
+                        <div class="bg-dark-900 p-5 rounded-2xl border border-stone-800">
+                            <h4 class="font-bold text-white mb-2 flex items-center gap-2">
+                                <span class="text-gold-400">🍷</span>
+                                <span>פינוק כניסה על חשבון הבית</span>
+                            </h4>
+                            <p class="text-xs text-stone-400 leading-relaxed">כל חוגג יום הולדת שסוגר אצלנו שולחן מקבל צ'ייסרים ראשונים לכל השולחן וטוסט קינוח ייחודי במתנה.</p>
+                        </div>
+                        <div class="bg-dark-900 p-5 rounded-2xl border border-stone-800">
+                            <h4 class="font-bold text-white mb-2 flex items-center gap-2">
+                                <span class="text-gold-400">🎉</span>
+                                <span>אירוח אינטימי ותוסס</span>
+                            </h4>
+                            <p class="text-xs text-stone-400 leading-relaxed">אנחנו דואגים למוזיקה מעולה, אווירה תל אביבית מדליקה בלב ירמיהו והשירות הכי חם שיש.</p>
+                        </div>
+                        <div class="bg-dark-900 p-5 rounded-2xl border border-stone-800">
+                            <h4 class="font-bold text-white mb-2 flex items-center gap-2">
+                                <span class="text-gold-400">🥩</span>
+                                <span>תפריט מותאם תקציב</span>
+                            </h4>
+                            <p class="text-xs text-stone-400 leading-relaxed">ניתן לבנות תפריט טוסטים ושתייה מובנה מראש לקבוצות מעל 10 אנשים במחיר מועדף.</p>
+                        </div>
+                    </div>
+
+                    <!-- Booking Form -->
+                    <div class="md:col-span-3 bg-dark-900 p-6 sm:p-8 rounded-3xl border border-stone-800 shadow-2xl">
+                        <h3 class="text-xl font-bold text-white mb-6">בקשת שריון מקום לאירוע</h3>
+                        
+                        <form id="birthday-booking-form" onsubmit="submitEventBooking(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-stone-400 mb-1.5" for="evt-name">שם החוגג/ת *</label>
+                                <input type="text" id="evt-name" required placeholder="למשל: דניאל כהן" class="w-full bg-dark-950 border border-stone-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-gold-500 placeholder-stone-600">
+                            </div>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-stone-400 mb-1.5" for="evt-phone">טלפון נייד *</label>
+                                    <input type="tel" id="evt-phone" required placeholder="050-0000000" class="w-full bg-dark-950 border border-stone-700 rounded-xl px-4 py-3 text-white text-right focus:outline-none focus:ring-2 focus:ring-gold-500 placeholder-stone-600">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-stone-400 mb-1.5" for="evt-guests">מספר חוגגים מוערך *</label>
+                                    <input type="number" id="evt-guests" required min="4" max="40" placeholder="מינימום 4 אנשים" class="w-full bg-dark-950 border border-stone-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-gold-500 placeholder-stone-600">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-stone-400 mb-1.5" for="evt-date">תאריך האירוע *</label>
+                                    <input type="date" id="evt-date" required class="w-full bg-dark-950 border border-stone-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-stone-400 mb-1.5" for="evt-time">שעת הגעה *</label>
+                                    <input type="time" id="evt-time" required class="w-full bg-dark-950 border border-stone-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-stone-400 mb-1.5" for="evt-notes">הערות, בקשות או פינוקים מיוחדים שתרצו שנארגן</label>
+                                <textarea id="evt-notes" rows="3" placeholder="חוגגים יום הולדת 30, נשמח לשולחן מרכזי בחוץ..." class="w-full bg-dark-950 border border-stone-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-gold-500 placeholder-stone-600"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-black font-extrabold py-4 rounded-xl transition-all shadow-lg shadow-gold-500/10">
+                                שליחת בקשה לאישור מהיר ✉️
+                            </button>
+                        </form>
+
+                        <!-- Event Success Message -->
+                        <div id="evt-success-msg" class="hidden mt-4 bg-emerald-500/10 border border-emerald-500/25 p-4 rounded-xl text-center text-emerald-400">
+                            <span class="block font-bold text-base mb-1">הבקשה נשלחה בהצלחה! 🎉</span>
+                            <span class="block text-xs">נציג אירועים מירמיהו 6 יצור עמך קשר טלפוני תוך 2 שעות לאישור רשמי של האירוע שלכם.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Map & Footer -->
+    <footer class="bg-dark-950 border-t border-stone-900 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <!-- Branding column -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-gold-400 text-black p-2 rounded-xl font-black text-lg">
+                            י6
+                        </div>
+                        <span class="text-xl font-bold text-white tracking-wide">ירמיהו 6</span>
+                    </div>
+                    <p class="text-xs text-stone-500 leading-relaxed">
+                        טוסט הנקניק וכבד האווז הטוב ביותר בתל אביב. חוויה קולינרית מושחתת שמשלבת בין אירוח חם ברחוב ירמיהו התוסס לבין חומרי גלם באיכות של מסעדת מישלן.
+                    </p>
+                </div>
+
+                <!-- Hours Column -->
+                <div>
+                    <h4 class="text-white font-extrabold text-sm uppercase tracking-wider mb-4 border-r-2 border-gold-400 pr-2">שעות פעילות</h4>
+                    <ul class="text-xs text-stone-400 space-y-2.5">
+                        <li class="flex justify-between"><span>ימים א' - ה':</span> <span class="text-white font-semibold">12:00 - 02:00 בלילה</span></li>
+                        <li class="flex justify-between"><span>יום שישי:</span> <span class="text-stone-500">סגור (מנוחה)</span></li>
+                        <li class="flex justify-between"><span>מוצאי שבת:</span> <span class="text-white font-semibold">חצי שעה מצאת השבת - 03:00</span></li>
+                    </ul>
+                </div>
+
+                <!-- Contact details -->
+                <div>
+                    <h4 class="text-white font-extrabold text-sm uppercase tracking-wider mb-4 border-r-2 border-gold-400 pr-2">צרו קשר</h4>
+                    <ul class="text-xs text-stone-400 space-y-2.5">
+                        <li>📍 רחוב ירמיהו 6, תל אביב-יפו</li>
+                        <li>📞 טלפון למשלוחים: <a href="tel:031234567" class="hover:text-gold-400">03-1234567</a></li>
+                        <li>✉️ דוא"ל לאירועים: <a href="mailto:events@yermiyahu6.co.il" class="hover:text-gold-400">events@yermiyahu6.co.il</a></li>
+                    </ul>
+                </div>
+
+                <!-- Directions & Map Mock -->
+                <div>
+                    <h4 class="text-white font-extrabold text-sm uppercase tracking-wider mb-4 border-r-2 border-gold-400 pr-2">ניווט מהיר</h4>
+                    <div class="rounded-xl overflow-hidden border border-stone-800 bg-stone-900 h-24 relative flex items-center justify-center">
+                        <!-- Abstract styling showing address as a visual card -->
+                        <div class="text-center p-3 relative z-10">
+                            <span class="block text-xs font-bold text-white">מחכים לכם בירמיהו 6, ת"א</span>
+                            <span class="block text-[10px] text-gold-400 mt-1">צמוד לפארק הירקון ודיזנגוף</span>
+                            <a href="https://waze.com/ul?q=ירמיהו+6+תל+אביב" target="_blank" class="inline-block mt-1.5 text-[10px] bg-gold-400 text-black px-2 py-0.5 rounded font-extrabold hover:bg-gold-500 transition-colors">ניווט ב-Waze</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom legal and credits -->
+            <div class="pt-8 border-t border-stone-900 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500 gap-4">
+                <p>© 2026 ירמיהו 6 - מסעדת טוסט נקניק וכבד אווז תל אביב. כל הזכויות שמורות.</p>
+                <div class="flex gap-4">
+                    <a href="#about" class="hover:text-stone-300">תנאי שימוש</a>
+                    <span>•</span>
+                    <a href="#about" class="hover:text-stone-300">הצהרת נגישות</a>
+                    <span>•</span>
+                    <a href="#admin-trigger" onclick="toggleAdminPanel()" class="hover:text-gold-400">ממשק ניהול פנימי</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Drawer Overlay -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity" onclick="toggleCartDrawer()"></div>
+        <div class="absolute inset-y-0 left-0 max-w-full flex pr-10">
+            <div class="w-screen max-w-md bg-dark-950 border-r border-stone-800 shadow-2xl flex flex-col justify-between">
+                <!-- Header of Drawer -->
+                <div class="p-6 border-b border-stone-900 flex items-center justify-between">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span>סל הקניות שלך</span>
+                        <span id="drawer-cart-badge" class="bg-gold-400 text-black text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </h3>
+                    <button onclick="toggleCartDrawer()" class="text-stone-400 hover:text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Drawer Content / Items List -->
+                <div class="flex-grow p-6 overflow-y-auto no-scrollbar space-y-4">
+                    <div id="drawer-empty-state" class="text-center py-24 text-stone-600">
+                        <span class="text-5xl block mb-4">🛒</span>
+                        <p class="text-sm font-semibold text-stone-400">הסל ריק כרגע</p>
+                        <p class="text-xs text-stone-500 mt-1">בחרו מנה מהתפריט המושחת שלנו והוסיפו אותה לכאן!</p>
+                    </div>
+                    <div id="drawer-items-list" class="space-y-4 hidden">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Drawer Footer & Summary -->
+                <div class="p-6 border-t border-stone-900 bg-dark-900 space-y-4">
+                    <div class="flex justify-between text-sm text-stone-400">
+                        <span>סכום ביניים:</span>
+                        <span id="drawer-subtotal">₪ 0</span>
+                    </div>
+                    <div id="drawer-discount-row" class="flex justify-between text-sm text-emerald-400 hidden">
+                        <span>הנחה:</span>
+                        <span id="drawer-discount">-₪ 0</span>
+                    </div>
+                    <div class="flex justify-between text-base font-extrabold text-white pt-2 border-t border-stone-850">
+                        <span>סה"כ לתשלום:</span>
+                        <span id="drawer-total" class="text-gold-400">₪ 0</span>
+                    </div>
+                    <button onclick="openCheckoutModal(); toggleCartDrawer()" id="drawer-checkout-btn" disabled class="w-full bg-stone-800 text-stone-500 cursor-not-allowed font-extrabold py-4 rounded-xl text-center transition-all">
+                        בחרו מנות כדי להמשיך
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Customization & Toppings Modal -->
+    <div id="customizer-modal" class="fixed inset-0 z-50 flex items-center justify-center px-4 hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeCustomizerModal()"></div>
+        <div class="bg-dark-900 border border-stone-800 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl relative z-10 flex flex-col max-h-[90vh]">
+            <!-- Header -->
+            <div class="p-6 border-b border-stone-850 flex justify-between items-center bg-dark-950">
+                <div>
+                    <h3 id="modal-item-title" class="text-xl font-bold text-white">הרכבת הטוסט שלך</h3>
+                    <p id="modal-item-desc" class="text-xs text-stone-400 mt-1">בחרו רטבים ותוספות מיוחדות</p>
+                </div>
+                <button onclick="closeCustomizerModal()" class="text-stone-400 hover:text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Scrollable Options -->
+            <div class="p-6 overflow-y-auto no-scrollbar space-y-6 flex-grow">
+                <!-- Sauces Selection -->
+                <div>
+                    <h4 class="text-xs font-extrabold text-gold-400 uppercase tracking-widest mb-3 border-r-2 border-gold-400 pr-2">רטבים לבחירה (עד 5 רטבים)</h4>
+                    <div class="grid grid-cols-2 gap-3" id="sauces-container">
+                        <!-- Dynamically filled by script -->
+                    </div>
+                </div>
+
+                <!-- Free Toppings Selection -->
+                <div>
+                    <h4 class="text-xs font-extrabold text-gold-400 uppercase tracking-widest mb-3 border-r-2 border-gold-400 pr-2">ירקות ותוספות פנים (ללא עלות)</h4>
+                    <div class="grid grid-cols-2 gap-3" id="free-toppings-container">
+                        <!-- Dynamically filled by script -->
+                    </div>
+                </div>
+
+                <!-- Premium Toppings Selection -->
+                <div>
+                    <h4 class="text-xs font-extrabold text-gold-400 uppercase tracking-widest mb-3 border-r-2 border-gold-400 pr-2">שדרוגים ותוספות פרימיום (בתשלום)</h4>
+                    <div class="space-y-2" id="premium-toppings-container">
+                        <!-- Dynamically filled by script -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer with Add To Cart action -->
+            <div class="p-6 border-t border-stone-850 bg-dark-950 flex items-center justify-between">
+                <div>
+                    <span class="block text-xs text-stone-400">מחיר סופי למנה:</span>
+                    <span id="modal-final-price" class="text-2xl font-black text-gold-400">₪ 0</span>
+                </div>
+                <button id="modal-submit-btn" onclick="addCustomizedItemToCart()" class="bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-black font-extrabold px-8 py-3.5 rounded-xl text-sm transition-all shadow-lg shadow-gold-500/10">
+                    הוסף לעגלת הקניות
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simulated Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 flex items-center justify-center px-4 hidden">
+        <div class="absolute inset-0 bg-black/85 backdrop-blur-sm" onclick="closeCheckoutModal()"></div>
+        <div class="bg-dark-900 border border-stone-800 rounded-3xl w-full max-w-md overflow-hidden shadow-2xl relative z-10">
+            <div class="p-6 border-b border-stone-850 bg-dark-950 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-white">השלמת הזמנה (סימולציה)</h3>
+                <button onclick="closeCheckoutModal()" class="text-stone-400 hover:text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form onsubmit="simulateOrderSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs text-stone-400 font-bold mb-1" for="chk-name">שם מלא לקבלת ההזמנה</label>
+                    <input type="text" id="chk-name" required placeholder="ישראל ישראלי" class="w-full bg-dark-950 border border-stone-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-stone-400 font-bold mb-1" for="chk-phone">טלפון ליצירת קשר</label>
+                    <input type="tel" id="chk-phone" required placeholder="050-1234567" class="w-full bg-dark-950 border border-stone-700 rounded-xl px-4 py-2.5 text-white text-right focus:outline-none focus:ring-2 focus:ring-gold-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-stone-400 font-bold mb-1">סוג קבלת ההזמנה</label>
+                    <div class="grid grid-cols-2 gap-3 mt-1">
+                        <label class="bg-dark-950 border border-gold-500 text-gold-400 p-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer font-bold text-xs" id="label-delivery-pickup">
+                            <input type="radio" name="order-type" value="איסוף עצמי" checked class="hidden" onchange="toggleDeliveryFields(false)">
+                            🙋‍♂️ איסוף עצמי (ירמיהו 6)
+                        </label>
+                        <label class="bg-dark-950 border border-stone-700 text-stone-400 p-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer font-bold text-xs" id="label-delivery-ship">
+                            <input type="radio" name="order-type" value="משלוח" class="hidden" onchange="toggleDeliveryFields(true)">
+                            🛵 משלוח מהיר (ת"א)
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Delivery Address Inputs -->
+                <div id="delivery-address-block" class="hidden space-y-2 bg-dark-950 p-4 rounded-xl border border-stone-800">
+                    <div>
+                        <label class="block text-[10px] text-stone-400 font-bold mb-1" for="chk-address">כתובת למשלוח בתל אביב</label>
+                        <input type="text" id="chk-address" placeholder="רחוב ומספר בית (למשל: דיזנגוף 100)" class="w-full bg-dark-900 border border-stone-700 rounded-lg p-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-gold-500">
+                    </div>
+                </div>
+
+                <div class="bg-dark-950 p-4 rounded-xl border border-stone-800 space-y-1 text-xs">
+                    <div class="flex justify-between text-stone-400"><span>פריטים בהזמנה:</span> <span id="chk-total-items" class="text-white font-bold">0</span></div>
+                    <div class="flex justify-between text-stone-400"><span>מחיר סופי:</span> <span id="chk-total-price" class="text-gold-400 font-extrabold text-sm">₪ 0</span></div>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-black font-extrabold py-3.5 rounded-xl transition-all shadow-lg shadow-gold-500/10">
+                    שגר הזמנה למטבח 🧑‍🍳
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Simulated Success Modal -->
+    <div id="order-success-modal" class="fixed inset-0 z-50 flex items-center justify-center px-4 hidden">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-md"></div>
+        <div class="bg-dark-900 border-2 border-gold-400 rounded-3xl w-full max-w-sm overflow-hidden p-8 text-center relative z-10">
+            <span class="text-6xl block mb-4 animate-bounce">🥪🔥</span>
+            <h3 class="text-2xl font-black text-white">ההזמנה שוגרה למטבח!</h3>
+            <p class="text-stone-400 text-sm mt-2">הצוות בירמיהו 6 כבר התחיל לתקתק את הטוסט המושחת שלכם.</p>
+            
+            <div class="bg-dark-950 p-4 rounded-2xl border border-stone-800 my-6 text-right space-y-1.5 text-xs">
+                <p class="text-stone-500">מספר הזמנה: <span class="text-white font-bold" id="success-order-id">#0000</span></p>
+                <p class="text-stone-500">עבור: <span class="text-white" id="success-customer-name">ישראלי</span></p>
+                <p class="text-stone-500">סוג: <span class="text-white" id="success-order-type">איסוף</span></p>
+                <p class="text-stone-500">כתובת: <span class="text-white" id="success-order-address">-</span></p>
+                <p class="text-stone-500">סה"כ לתשלום במקום: <span class="text-gold-400 font-bold" id="success-order-total">₪ 0</span></p>
+            </div>
+
+            <button onclick="closeSuccessModal()" class="w-full bg-gold-400 hover:bg-gold-500 text-black font-bold py-3 rounded-xl transition-colors">
+                סגור והמשך
+            </button>
+        </div>
+    </div>
+
+    <!-- Hidden Backoffice Admin Panel System (Highly Interactive Simulation) -->
+    <div id="admin-panel" class="fixed inset-x-0 bottom-0 z-40 bg-dark-900 border-t-2 border-gold-500 p-6 hidden max-h-[50vh] overflow-y-auto no-scrollbar shadow-2xl">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-center pb-4 border-b border-stone-800 mb-4">
+                <div>
+                    <h3 class="text-lg font-extrabold text-white">ממשק שליטה וניהול - ירמיהו 6</h3>
+                    <p class="text-xs text-stone-500">מעקב הזמנות מנכנסות בזמן אמת (סימולטור מקומי)</p>
+                </div>
+                <button onclick="toggleAdminPanel()" class="bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs px-3 py-1.5 rounded-lg border border-red-500/20">סגור ממשק ניהול</button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Orders Tab -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold text-gold-400 uppercase tracking-widest border-r-2 border-gold-400 pr-2 mb-3">הזמנות פעילות מהתפריט (<span id="admin-orders-count">0</span>)</h4>
+                    <div id="admin-orders-list" class="space-y-3">
+                        <p class="text-stone-600 text-xs italic">אין כרגע הזמנות פעילות.</p>
+                    </div>
+                </div>
+
+                <!-- Event Requests Tab -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold text-gold-400 uppercase tracking-widest border-r-2 border-gold-400 pr-2 mb-3">בקשות שריון ימי הולדת (<span id="admin-events-count">0</span>)</h4>
+                    <div id="admin-events-list" class="space-y-3">
+                        <p class="text-stone-600 text-xs italic">אין פניות חדשות לימי הולדת.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client-side Application Logic -->
+    <script>
+        // Data Store (Menu & Toppings)
+        const MENU_DATA = [
+            {
+                id: 'toast-goose-supreme',
+                title: 'טוסט כבד אווז סופרים 👑',
+                category: 'foie-gras',
+                desc: 'מנת הדגל! לחם מחמצת לוהט, מדליון כבד אווז מיושן, נקניק אווז פרימיום, ריבת בצל ביתית בקברנה ואיולי כמהין שחור.',
+                price: 78,
+                popular: true
+            },
+            {
+                id: 'toast-goose-truffle',
+                title: 'טוסט נקניק שף & פואה גרא',
+                category: 'foie-gras',
+                desc: 'שילוב מלכותי של כבד אווז צרוב, נקניק סינטה מעושנת, מיונז שום קונפי, מלפפון חמוץ במלח ורוטב ברביקיו מעושן.',
+                price: 85,
+                popular: false
+            },
+            {
+                id: 'toast-classic-jerm6',
+                title: 'הקלאסי של ירמיהו',
+                category: 'classic',
+                desc: 'מיקס 4 נקניקי פרימיום מובחרים (כתף בקר, סלמי הרץ, אווז מעושן ופסטרמה דבש) עם רטבי הבית בטוסטר לחץ.',
+                price:
